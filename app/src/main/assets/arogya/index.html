@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arogya-Nidhi</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="status-row">
+          <span data-i18n="offline">Offline ready</span>
+          <button class="ghost-chip" id="languageToggle" type="button" aria-label="Switch language">हिंदी</button>
+        </div>
+        <div class="hero-row">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M24 5c10 0 18 8 18 18S34 41 24 41 6 33 6 23 14 5 24 5Z" />
+              <path d="M24 13v20M14 23h20" />
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow" data-i18n="domain">Health Scheme Eligibility Checker</p>
+            <h1 data-i18n="appName">Arogya-Nidhi</h1>
+          </div>
+        </div>
+        <p class="hero-copy" data-i18n="heroCopy">A simple digital health counselor for rural families: eligibility, documents, hospitals, and next steps in one place.</p>
+        <img class="hero-image" src="assets/hero-health-counselor.png" alt="Family outside a rural health clinic using Arogya-Nidhi" />
+      </header>
+
+      <main>
+        <section class="screen active" id="homeScreen">
+          <div class="quick-card primary-card">
+            <div>
+              <p class="eyebrow" data-i18n="startHere">Start here</p>
+              <h2 data-i18n="homeTitle">Check your family’s eligibility in 2 minutes.</h2>
+              <p data-i18n="homeBody">Answer five guided questions. Results change instantly based on income, BPL status, occupation, and state.</p>
+            </div>
+            <button class="primary" type="button" data-go="quiz" data-i18n="startQuiz">Start Quiz</button>
+          </div>
+
+          <div class="metrics-grid" aria-label="App summary">
+            <div>
+              <strong id="homeMatchCount">0</strong>
+              <span data-i18n="schemes">Schemes</span>
+            </div>
+            <div>
+              <strong id="homeDocCount">0</strong>
+              <span data-i18n="documents">Documents</span>
+            </div>
+            <div>
+              <strong id="homeHospitalCount">0</strong>
+              <span data-i18n="hospitals">Hospitals</span>
+            </div>
+          </div>
+
+          <section class="section-block">
+            <div class="section-title">
+              <h2 data-i18n="exploreTitle">Explore the app</h2>
+              <span data-i18n="version">v1 prototype</span>
+            </div>
+          <div class="feature-grid">
+            <button class="feature-card" type="button" data-go="schemes">
+                <img src="assets/scheme-library.png" alt="" />
+                <span class="feature-icon">₹</span>
+                <strong data-i18n="featureSchemes">Scheme Library</strong>
+                <small data-i18n="featureSchemesText">Browse benefits, eligibility, and application steps.</small>
+              </button>
+              <button class="feature-card" type="button" data-go="documents">
+                <img src="assets/document-wallet.png" alt="" />
+                <span class="feature-icon">✓</span>
+                <strong data-i18n="featureDocs">Document Wallet</strong>
+                <small data-i18n="featureDocsText">Tick off Aadhaar, BPL, income certificate, and more.</small>
+              </button>
+              <button class="feature-card" type="button" data-go="hospitals">
+                <img src="assets/hospital-finder.png" alt="" />
+                <span class="feature-icon">⌕</span>
+                <strong data-i18n="featureHospitals">Hospital Finder</strong>
+                <small data-i18n="featureHospitalsText">Search district-wise empaneled hospitals.</small>
+              </button>
+              <button class="feature-card" type="button" data-go="guide">
+                <img src="assets/ai-helpdesk.png" alt="" />
+                <span class="feature-icon">?</span>
+                <strong data-i18n="featureGuide">AI Help Desk</strong>
+                <small data-i18n="featureGuideText">Ask common scheme questions in simple language.</small>
+              </button>
+            </div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-title">
+              <h2 data-i18n="journeyTitle">Your next steps</h2>
+            </div>
+            <div class="timeline" id="journeyList"></div>
+          </section>
+        </section>
+
+        <section class="screen" id="quizScreen">
+          <div class="screen-head">
+            <button class="icon-button" type="button" data-go="home" aria-label="Back">‹</button>
+            <div>
+              <p class="eyebrow" id="stepLabel">Step 1 of 5</p>
+              <h2 data-i18n="quizTitle">Eligibility Quiz</h2>
+            </div>
+          </div>
+          <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+          <form id="quizForm" class="quiz-form"></form>
+          <div class="actions">
+            <button class="secondary" id="backButton" type="button" data-i18n="back">Back</button>
+            <button class="primary" id="nextButton" type="button" data-i18n="next">Next</button>
+          </div>
+        </section>
+
+        <section class="screen" id="schemesScreen">
+          <img class="screen-visual" src="assets/scheme-library.png" alt="" />
+          <div class="screen-head">
+            <button class="icon-button" type="button" data-go="home" aria-label="Back">‹</button>
+            <div>
+              <p class="eyebrow" data-i18n="matchedFor">Matched for your answers</p>
+              <h2 data-i18n="schemesTitle">Scheme Library</h2>
+            </div>
+          </div>
+          <div class="result-banner" id="resultSummary"></div>
+          <div class="segmented">
+            <button class="active" type="button" data-scheme-mode="matched" data-i18n="matched">Matched</button>
+            <button type="button" data-scheme-mode="all" data-i18n="allSchemes">All schemes</button>
+          </div>
+          <div id="schemesList" class="stack"></div>
+        </section>
+
+        <section class="screen" id="documentsScreen">
+          <img class="screen-visual" src="assets/document-wallet.png" alt="" />
+          <div class="screen-head">
+            <button class="icon-button" type="button" data-go="home" aria-label="Back">‹</button>
+            <div>
+              <p class="eyebrow" data-i18n="preVisit">Pre-visit checklist</p>
+              <h2 data-i18n="documentsTitle">Document Wallet</h2>
+            </div>
+            <button class="secondary tiny" id="resetChecklist" type="button" data-i18n="reset">Reset</button>
+          </div>
+          <div class="doc-progress">
+            <span id="docProgressText">0/0</span>
+            <div><span id="docProgressBar"></span></div>
+          </div>
+          <div id="documentList" class="stack"></div>
+        </section>
+
+        <section class="screen" id="hospitalsScreen">
+          <img class="screen-visual" src="assets/hospital-finder.png" alt="" />
+          <div class="screen-head">
+            <button class="icon-button" type="button" data-go="home" aria-label="Back">‹</button>
+            <div>
+              <p class="eyebrow" data-i18n="finder">District-wise finder</p>
+              <h2 data-i18n="hospitalsTitle">Empaneled Hospitals</h2>
+            </div>
+          </div>
+          <div class="filters">
+            <label>
+              <span data-i18n="district">District</span>
+              <select id="districtFilter"></select>
+            </label>
+            <label>
+              <span data-i18n="search">Search</span>
+              <input id="hospitalSearch" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Name, area, or scheme" />
+            </label>
+          </div>
+          <div id="hospitalList" class="stack"></div>
+        </section>
+
+        <section class="screen" id="reportScreen">
+          <img class="screen-visual" src="assets/hero-health-counselor.png" alt="" />
+          <div class="screen-head">
+            <button class="icon-button" type="button" data-go="home" aria-label="Back">‹</button>
+            <div>
+              <p class="eyebrow" data-i18n="shareable">Shareable summary</p>
+              <h2 data-i18n="reportTitle">Eligibility Report</h2>
+            </div>
+          </div>
+          <div id="reportCard" class="report-card"></div>
+          <button class="primary full" type="button" id="copyReport" data-i18n="copyReport">Copy report text</button>
+        </section>
+
+        <section class="screen" id="guideScreen">
+          <img class="screen-visual" src="assets/ai-helpdesk.png" alt="" />
+          <div class="screen-head">
+            <button class="icon-button" type="button" data-go="home" aria-label="Back">‹</button>
+            <div>
+              <p class="eyebrow" data-i18n="simpleHelp">Simple help</p>
+              <h2 data-i18n="guideTitle">AI Help Desk</h2>
+            </div>
+          </div>
+          <div class="chat-box" id="chatBox"></div>
+          <div class="prompt-grid">
+            <button type="button" data-question="documents" data-i18n="askDocs">Which documents should I carry?</button>
+            <button type="button" data-question="hospital" data-i18n="askHospital">Where can I go for treatment?</button>
+            <button type="button" data-question="income" data-i18n="askIncome">Why does income matter?</button>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Primary navigation">
+        <button class="active" type="button" data-go="home"><span>⌂</span><small data-i18n="navHome">Home</small></button>
+        <button type="button" data-go="quiz"><span>①</span><small data-i18n="navQuiz">Quiz</small></button>
+        <button type="button" data-go="schemes"><span>₹</span><small data-i18n="navSchemes">Schemes</small></button>
+        <button type="button" data-go="hospitals"><span>⌕</span><small data-i18n="navHospitals">Hospitals</small></button>
+        <button type="button" data-go="report"><span>▤</span><small data-i18n="navReport">Report</small></button>
+      </nav>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
